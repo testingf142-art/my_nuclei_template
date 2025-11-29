@@ -1,0 +1,36 @@
+id: sqli-error-based
+
+info:
+  name: Error-Based SQL Injection
+  author: antigravity
+  severity: high
+  description: Detects error-based SQL injection vulnerabilities by injecting special characters and looking for database error messages.
+  tags: sqli, error-based, vulnerability
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?id=1'"
+      - "{{BaseURL}}?id=1\""
+      - "{{BaseURL}}?q=1'"
+      - "{{BaseURL}}?search=1'"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "You have an error in your SQL syntax"
+          - "Warning: mysql_fetch_array()"
+          - "Warning: mysql_connect()"
+          - "PostgreSQL query failed:"
+          - "CLI Driver"
+          - "ODBC Driver"
+          - "Unclosed quotation mark after the character string"
+          - "quoted string not properly terminated"
+        condition: or
+
+      - type: status
+        status:
+          - 500
+          - 200

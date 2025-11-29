@@ -1,0 +1,32 @@
+id: ssrf-generic
+
+info:
+  name: Generic SSRF Detection
+  author: antigravity
+  severity: high
+  description: Detects Server-Side Request Forgery (SSRF) by forcing the server to interact with an external collaborator/interactsh domain.
+  tags: ssrf, vulnerability, generic, oast
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?url=http://{{interactsh-url}}"
+      - "{{BaseURL}}?uri=http://{{interactsh-url}}"
+      - "{{BaseURL}}?link=http://{{interactsh-url}}"
+      - "{{BaseURL}}?src=http://{{interactsh-url}}"
+      - "{{BaseURL}}?source=http://{{interactsh-url}}"
+      - "{{BaseURL}}?target=http://{{interactsh-url}}"
+      - "{{BaseURL}}?dest=http://{{interactsh-url}}"
+      - "{{BaseURL}}?destination=http://{{interactsh-url}}"
+      - "{{BaseURL}}?redirect=http://{{interactsh-url}}"
+      - "{{BaseURL}}?image_url=http://{{interactsh-url}}"
+      - "{{BaseURL}}?callback=http://{{interactsh-url}}"
+      - "{{BaseURL}}?webhook=http://{{interactsh-url}}"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: interactsh_protocol # Matches DNS or HTTP interaction
+        words:
+          - "http"
+          - "dns"

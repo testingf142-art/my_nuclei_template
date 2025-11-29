@@ -1,0 +1,37 @@
+id: 403-bypass-path-manipulation
+
+info:
+  name: 403 Forbidden Bypass via Path Manipulation
+  author: antigravity
+  severity: medium
+  description: Attempts to bypass 403 Forbidden access controls using path manipulation techniques.
+  tags: bypass, 403, misconfiguration, auth-bypass
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/%2e/"
+      - "{{BaseURL}}/%20/"
+      - "{{BaseURL}}/;/"
+      - "{{BaseURL}}/..;/"
+      - "{{BaseURL}}/./"
+      - "{{BaseURL}}//?anything"
+      - "{{BaseURL}}///"
+      - "{{BaseURL}}/%09"
+      - "{{BaseURL}}/%252e"
+      - "{{BaseURL}}/.json"
+      - "{{BaseURL}};.css"
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 302
+
+      - type: word
+        part: body
+        words:
+          - "Access Denied"
+          - "Forbidden"
+        negative: true

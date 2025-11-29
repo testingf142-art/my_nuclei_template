@@ -1,0 +1,37 @@
+id: ssti-generic
+
+info:
+  name: Generic SSTI Detection
+  author: antigravity
+  severity: critical
+  description: Detects Server-Side Template Injection (SSTI) by injecting mathematical expressions and checking for evaluation.
+  tags: ssti, vulnerability, generic, rce
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?name={{payload}}"
+      - "{{BaseURL}}?q={{payload}}"
+      - "{{BaseURL}}?search={{payload}}"
+      - "{{BaseURL}}?id={{payload}}"
+      - "{{BaseURL}}?template={{payload}}"
+
+    payloads:
+      payload:
+        - "${{7*7}}"        # Generic / Java
+        - "{{7*7}}"         # Jinja2 / Twig
+        - "<%= 7*7 %>"      # ERB
+        - "#{7*7}"          # Ruby
+        - "*{7*7}"          # Smarty
+        - "${7*7}"          # Spring / EL
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "49"
+
+      - type: status
+        status:
+          - 200

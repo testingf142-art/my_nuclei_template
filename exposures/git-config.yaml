@@ -1,0 +1,27 @@
+id: git-config-exposure
+
+info:
+  name: Git Config Exposure
+  author: antigravity
+  severity: high
+  description: Detects exposed .git/config files which can lead to source code disclosure.
+  tags: exposure, git, config
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.git/config"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "[core]"
+          - "[remote \"origin\"]"
+          - "url ="
+        condition: and
+
+      - type: status
+        status:
+          - 200

@@ -1,0 +1,28 @@
+id: cors-misconfig-any-origin
+
+info:
+  name: CORS Misconfiguration - Arbitrary Origin Reflection
+  author: antigravity
+  severity: medium
+  description: Checks if the server reflects an arbitrary Origin header and allows credentials, leading to potential data theft.
+  tags: misconfiguration, cors
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    headers:
+      Origin: https://evil.com
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: header
+        words:
+          - "Access-Control-Allow-Origin: https://evil.com"
+          - "Access-Control-Allow-Credentials: true"
+        condition: and
+
+      - type: status
+        status:
+          - 200

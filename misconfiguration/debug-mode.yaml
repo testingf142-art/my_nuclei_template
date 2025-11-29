@@ -1,0 +1,25 @@
+id: debug-mode-enabled
+
+info:
+  name: Debug Mode Enabled
+  author: antigravity
+  severity: low
+  description: Detects if debug mode is enabled for common frameworks (Django, Rails, Laravel).
+  tags: misconfiguration, debug, framework
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/doesntexist"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "DisallowedHost" # Django
+          - "Rails.root:"    # Rails
+          - "Whoops! There was an error." # Laravel
+          - "Werkzeug Debugger" # Flask
+          - "Symfony Exception" # Symfony

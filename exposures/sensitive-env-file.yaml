@@ -1,0 +1,35 @@
+id: sensitive-env-file
+
+info:
+  name: Sensitive .env File Exposure
+  author: antigravity
+  severity: high
+  description: Detects exposed .env files containing sensitive information.
+  tags: exposure, config, sensitive
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/.env"
+      - "{{BaseURL}}/.env.production"
+      - "{{BaseURL}}/.env.development"
+      - "{{BaseURL}}/.env.local"
+      - "{{BaseURL}}/.env.backup"
+      - "{{BaseURL}}/.env.save"
+      - "{{BaseURL}}/env"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "DB_PASSWORD="
+          - "AWS_ACCESS_KEY_ID="
+          - "APP_KEY="
+          - "API_KEY="
+          - "SECRET_KEY="
+        condition: or
+
+      - type: status
+        status:
+          - 200

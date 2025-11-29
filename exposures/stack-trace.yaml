@@ -1,0 +1,28 @@
+id: stack-trace-disclosure
+
+info:
+  name: Stack Trace Disclosure
+  author: antigravity
+  severity: low
+  description: Detects exposed stack traces which can reveal internal application paths and logic.
+  tags: exposure, debug, stacktrace
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+      - "{{BaseURL}}/doesntexist"
+      - "{{BaseURL}}/?id='"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "Traceback (most recent call last):"
+          - "at java.lang."
+          - "System.Web.HttpUnhandledException"
+          - "Whoops! There was an error."
+          - "Debug Message"
+          - "Fatal error:"
+          - "Uncaught exception"

@@ -1,0 +1,20 @@
+id: critical-scan-workflow
+
+info:
+  name: Critical Vulnerability Scan Workflow
+  author: antigravity
+  description: A workflow that runs all critical and high severity templates in the collection.
+
+workflows:
+  - template: cves/CVE-2021-44228.yaml # Log4j
+  - template: cves/CVE-2021-41773.yaml # Apache Traversal
+  - template: vulnerabilities/sqli-time-based.yaml
+  - template: vulnerabilities/sqli-error-based.yaml
+  - template: vulnerabilities/ssti-generic.yaml
+  - template: vulnerabilities/ssrf-generic.yaml
+  - template: vulnerabilities/lfi-generic.yaml
+  - template: vulnerabilities/xxe-generic.yaml
+  - template: misconfiguration/default-credentials.yaml
+  - template: misconfiguration/subdomain-takeover.yaml
+  - template: exposures/sensitive-env-file.yaml
+  - template: exposures/git-config.yaml

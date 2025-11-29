@@ -1,0 +1,35 @@
+id: open-redirect-generic
+
+info:
+  name: Generic Open Redirect
+  author: antigravity
+  severity: medium
+  description: Detects open redirect vulnerabilities by fuzzing common redirect parameters.
+  tags: vulnerability, redirect, generic
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?next=https://example.com"
+      - "{{BaseURL}}?url=https://example.com"
+      - "{{BaseURL}}?target=https://example.com"
+      - "{{BaseURL}}?rurl=https://example.com"
+      - "{{BaseURL}}?dest=https://example.com"
+      - "{{BaseURL}}?destination=https://example.com"
+      - "{{BaseURL}}?redir=https://example.com"
+      - "{{BaseURL}}?redirect_uri=https://example.com"
+      - "{{BaseURL}}?redirect_url=https://example.com"
+      - "{{BaseURL}}?view=https://example.com"
+
+    matchers-condition: and
+    matchers:
+      - type: regex
+        part: header
+        regex:
+          - "(?m)^(?:Location\\s*?:\\s*?)(?:https?:\\/\\/|\\/\\/)?(?:[a-zA-Z0-9\\-_\\.@]*)example\\.com.*$"
+
+      - type: status
+        status:
+          - 301
+          - 302
+          - 307

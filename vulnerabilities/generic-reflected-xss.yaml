@@ -1,0 +1,42 @@
+id: generic-reflected-xss
+
+info:
+  name: Generic Reflected XSS
+  author: antigravity
+  severity: medium
+  description: Detects reflected Cross-Site Scripting (XSS) vulnerabilities by fuzzing query parameters.
+  tags: xss, vulnerability, generic
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}?q={{payload}}"
+      - "{{BaseURL}}?s={{payload}}"
+      - "{{BaseURL}}?search={{payload}}"
+      - "{{BaseURL}}?id={{payload}}"
+      - "{{BaseURL}}?lang={{payload}}"
+      - "{{BaseURL}}?keyword={{payload}}"
+      - "{{BaseURL}}?query={{payload}}"
+      - "{{BaseURL}}?page={{payload}}"
+      - "{{BaseURL}}?url={{payload}}"
+      - "{{BaseURL}}?next={{payload}}"
+
+    payloads:
+      payload:
+        - "<script>alert(1)</script>"
+        - "\"><script>alert(1)</script>"
+        - "<img src=x onerror=alert(1)>"
+        - "\"><img src=x onerror=alert(1)>"
+        - "javascript:alert(1)"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "{{payload}}"
+
+      - type: word
+        part: header
+        words:
+          - "text/html"

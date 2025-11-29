@@ -1,0 +1,30 @@
+# Nuclei Configuration File
+# Optimized for Bug Bounty Hunting
+
+# Request Configuration
+timeout: 5 # Seconds to wait for a response
+retries: 1 # Number of retries for failed requests
+max-host-error: 30 # Max errors before skipping a host
+
+# Rate Limiting
+rate-limit: 150 # Requests per second
+bulk-size: 25 # Number of concurrent hosts to process
+concurrency: 25 # Number of templates to run in parallel
+
+# Output Configuration
+no-color: false
+json: true
+include-rr: true # Include request/response in output
+include-tags: true
+
+# Network Configuration
+disable-redirects: false # Follow redirects
+max-redirects: 10
+
+# Interactsh (OAST) Configuration
+# interactsh-url: "custom-interactsh-server.com" # Uncomment to use custom server
+interactsh-cache-size: 5000
+
+# Template Configuration
+# severity: critical,high,medium # Uncomment to filter by severity
+# tags: cve,exposure,misconfiguration # Uncomment to filter by tags

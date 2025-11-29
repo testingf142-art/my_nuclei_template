@@ -1,0 +1,26 @@
+id: subdomain-takeover-signatures
+
+info:
+  name: Subdomain Takeover Detection
+  author: antigravity
+  severity: high
+  description: Detects potential subdomain takeovers by matching response fingerprints of abandoned services.
+  tags: takeover, dns, misconfiguration
+
+requests:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers-condition: or
+    matchers:
+      - type: word
+        words:
+          - "The specified bucket does not exist" # AWS S3
+          - "NoSuchBucket" # AWS S3
+          - "There is no app configured at that hostname" # Heroku
+          - "No such app" # Heroku
+          - "Unclaimed" # BigCartel
+          - "404 Not Found" # GitHub Pages (requires CNAME check usually, but this is a hint)
+          - "project not found" # Firebase
+          - "The page you were looking for doesn't exist (404)" # Tumblr
